@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>学习资料</title>
+  <link rel="stylesheet" href="./reader.css">
+  <script defer src="./reader.js"></script>
+</head>
+<body>
+  <main id="locked" class="locked">
+    <section class="lock-card" aria-labelledby="lock-title">
+      <h1 id="lock-title">学习资料</h1>
+      <p class="muted">输入阅读密码，即可打开讲义。</p>
+      <form id="unlock-form">
+        <label for="password">阅读密码</label>
+        <input id="password" type="password" autocomplete="current-password" required>
+        <button id="unlock" class="primary" type="submit">解锁阅读</button>
+        <p class="form-status" id="unlock-status" role="status"></p>
+      </form>
+      <noscript><p>请启用 JavaScript，以便在浏览器中解密讲义。</p></noscript>
+    </section>
+  </main>
+
+  <header id="site-bar" class="site-bar" hidden>
+    <div class="bar-inner">
+      <a class="brand" href="#contents">学习资料</a>
+      <nav class="bar-actions" aria-label="阅读操作">
+        <a id="toc-link" href="#contents" hidden>目录</a>
+        <button type="button" id="lock">锁定</button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="catalog" class="catalog" hidden></main>
+
+  <main id="reader" class="reader-layout" hidden>
+    <aside class="sidebar">
+      <nav id="sidebar-links" aria-label="章节"></nav>
+    </aside>
+    <article class="reader">
+      <header class="reader-head">
+        <a class="part-link" id="reader-part" href="#contents"></a>
+        <h1 id="reader-title" tabindex="-1"></h1>
+        <p id="reader-range" class="muted"></p>
+        <div class="reader-controls" id="reader-controls" hidden>
+          <div class="segmented" role="group" aria-label="阅读模式">
+            <button type="button" id="image-mode" aria-pressed="true">原页</button>
+            <button type="button" id="text-mode" aria-pressed="false">文字</button>
+          </div>
+          <label class="jump">跳至
+            <select id="page-select" aria-label="跳至讲义页面"></select>
+          </label>
+        </div>
+      </header>
+      <p id="reader-status" class="muted" role="status" hidden></p>
+      <div class="papers" id="papers"></div>
+      <nav class="neighbors" id="neighbors" aria-label="前后章节"></nav>
+    </article>
+  </main>
+</body>
+</html>
